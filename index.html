@@ -1,0 +1,24 @@
+<button onclick="start()">Start Recording</button>
+
+<script>
+async function start() {
+  const stream = await navigator.mediaDevices.getDisplayMedia({
+    video: true,
+    audio: true
+  });
+
+  const recorder = new MediaRecorder(stream);
+
+  recorder.ondataavailable = async (e) => {
+    const formData = new FormData();
+    formData.append("audio", e.data, "chunk.webm");
+
+    await fetch("http://localhost:5000/audio", {
+      method: "POST",
+      body: formData
+    });
+  };
+
+  recorder.start(5000); // har 5 sec
+}
+</script>
