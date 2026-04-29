@@ -13,7 +13,7 @@ dotenv.config();
 // ✅ OpenAI Setup
 // =======================
 const openai = new OpenAI({
-    apiKey: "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",
+    apiKey:,
 });
 
 // =======================
